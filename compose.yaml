@@ -1,0 +1,62 @@
+#services:
+#  mongo:
+#    image: 'mongo:latest'
+#    environment:
+#      - 'MONGO_INITDB_DATABASE=mydatabase'
+#      - 'MONGO_INITDB_ROOT_PASSWORD=mongodbpsswd'
+#      - 'MONGO_INIT_ROOT_USERNAME=root'
+#    ports:
+#      - 27017
+
+# gPt Solution code 1
+#services:
+#  mongo:
+#    image: mongo:7
+#    ports:
+#      - "27017:27017"
+#    volumes:
+#      - mongo-data:/data/db
+#
+#volumes:
+#  mongo-data:
+
+#gPt Solution code 2
+#services:
+#  mongo:
+#    image: latest
+#    container_name: mongo
+#    ports:
+#      - "27017:27017"
+#    environment:
+#      MONGO_INITDB_ROOT_DATABASE: mydatabase
+#      MONGO_INITDB_ROOT_USERNAME: admin
+#      MONGO_INITDB_ROOT_PASSWORD: admin123
+#    volumes:
+#      - mongo_data:/data/db
+#
+#volumes:
+#  mongo_data:
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: bookstore-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bookstore
+
+#      Changed "MYSQL_USER: root" to MYSQL_USER: devstephen before it started working. Got warning from inside Docker
+      MYSQL_USER: devstephen
+      MYSQL_PASSWORD: mysqlpsswd
+    ports:
+#      - Exposes port 3307 and host listens to port 3306
+      - "3307:3306"
+
+
+
+#    Commented out these extras
+#    volumes:
+#      - mysql_data:/var/lib/mysql
+#
+#volumes:
+#  mysql_data:
